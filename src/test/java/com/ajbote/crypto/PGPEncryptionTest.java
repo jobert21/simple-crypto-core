@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.jbote.crypto;
+package com.ajbote.crypto;
 
 import java.io.BufferedWriter;
 import java.io.IOException;

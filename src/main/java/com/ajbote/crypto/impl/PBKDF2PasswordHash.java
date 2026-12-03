@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.jbote.crypto.impl;
+package com.ajbote.crypto.impl;
 
 import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
@@ -11,8 +11,8 @@ import java.security.spec.InvalidKeySpecException;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-import com.jbote.crypto.IPasswordHash;
-import com.jbote.crypto.utils.EncryptionUtils;
+import com.ajbote.crypto.IPasswordHash;
+import com.ajbote.crypto.utils.EncryptionUtils;
 
 /**
  * PBKDF2-HMAC-SHA512 password hash using the FIPS module.

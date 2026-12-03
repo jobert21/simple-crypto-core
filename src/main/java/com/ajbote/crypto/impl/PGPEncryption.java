@@ -1,9 +1,9 @@
 /**
  * 
  */
-package com.jbote.crypto.impl;
+package com.ajbote.crypto.impl;
 
-import static com.jbote.crypto.utils.EncryptionUtils.DEFAULT_ALGORITHM;
+import static com.ajbote.crypto.utils.EncryptionUtils.DEFAULT_ALGORITHM;
 
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -15,7 +15,7 @@ import java.security.PublicKey;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.jbote.crypto.IEncryptionIO;
+import com.ajbote.crypto.IEncryptionIO;
 
 /**
  * File and stream encryption using the same FIPS container as RSA.

@@ -1,4 +1,4 @@
-package com.jbote.crypto;
+package com.ajbote.crypto;
 
 import java.nio.file.Path;
 

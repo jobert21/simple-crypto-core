@@ -1,17 +1,17 @@
 /**
  * 
  */
-package com.jbote.crypto;
+package com.ajbote.crypto;
 
 import java.nio.file.Path;
 import java.util.Objects;
 
-import com.jbote.crypto.impl.FipsModule;
-import com.jbote.crypto.impl.PBKDF2PasswordHash;
-import com.jbote.crypto.impl.PGPEncryption;
-import com.jbote.crypto.impl.RSAEncryption;
-import com.jbote.crypto.impl.Sha3PasswordHash;
-import com.jbote.crypto.utils.EncryptionUtils;
+import com.ajbote.crypto.impl.FipsModule;
+import com.ajbote.crypto.impl.PBKDF2PasswordHash;
+import com.ajbote.crypto.impl.PGPEncryption;
+import com.ajbote.crypto.impl.RSAEncryption;
+import com.ajbote.crypto.impl.Sha3PasswordHash;
+import com.ajbote.crypto.utils.EncryptionUtils;
 
 /**
  * @author jobert

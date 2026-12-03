@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.jbote.crypto.impl;
+package com.ajbote.crypto.impl;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -14,7 +14,7 @@ import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.jbote.crypto.IEncryptionKey;
+import com.ajbote.crypto.IEncryptionKey;
 
 /**
  * Stores the RSA key pair used by {@link PGPEncryption}.

@@ -1,13 +1,13 @@
 /**
  * 
  */
-package com.jbote.crypto.impl;
+package com.ajbote.crypto.impl;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
-import com.jbote.crypto.IPasswordHash;
-import com.jbote.crypto.utils.EncryptionUtils;
+import com.ajbote.crypto.IPasswordHash;
+import com.ajbote.crypto.utils.EncryptionUtils;
 
 /**
  * SHA3-512 digest. This is not a password-based key derivation function.

@@ -1,8 +1,8 @@
-package com.jbote.crypto.impl;
+package com.ajbote.crypto.impl;
 
-import static com.jbote.crypto.utils.EncryptionUtils.DEFAULT_HOME;
-import static com.jbote.crypto.utils.EncryptionUtils.PRIVATE_KEY_NAME;
-import static com.jbote.crypto.utils.EncryptionUtils.PUBLIC_KEY_NAME;
+import static com.ajbote.crypto.utils.EncryptionUtils.DEFAULT_HOME;
+import static com.ajbote.crypto.utils.EncryptionUtils.PRIVATE_KEY_NAME;
+import static com.ajbote.crypto.utils.EncryptionUtils.PUBLIC_KEY_NAME;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -15,8 +15,8 @@ import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.jbote.crypto.IEncryption;
-import com.jbote.crypto.IEncryptionKey;
+import com.ajbote.crypto.IEncryption;
+import com.ajbote.crypto.IEncryptionKey;
 
 /**
  * RSA-4096 key transport with AES-256-GCM payload encryption.

@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.jbote.crypto.utils;
+package com.ajbote.crypto.utils;
 
 import java.math.BigInteger;
 

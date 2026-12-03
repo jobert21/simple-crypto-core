@@ -1,4 +1,4 @@
-package com.jbote.crypto.impl;
+package com.ajbote.crypto.impl;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -19,7 +19,7 @@ import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.OAEPParameterSpec;
 import javax.crypto.spec.PSource;
 
-import com.jbote.crypto.utils.EncryptionUtils;
+import com.ajbote.crypto.utils.EncryptionUtils;
 
 /**
  * FCR1 container: RSA-OAEP-SHA256 wraps a one-time AES-256 key, and AES-256-GCM

@@ -1,4 +1,4 @@
-package com.jbote.crypto.impl;
+package com.ajbote.crypto.impl;
 
 import java.security.SecureRandom;
 import java.security.Security;
@@ -6,7 +6,7 @@ import java.security.Security;
 import org.bouncycastle.crypto.CryptoServicesRegistrar;
 import org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider;
 
-import com.jbote.crypto.utils.EncryptionUtils;
+import com.ajbote.crypto.utils.EncryptionUtils;
 
 /**
  * Installs the validated Bouncy Castle FIPS module in approved-only mode.

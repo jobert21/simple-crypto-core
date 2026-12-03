@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.jbote.crypto;
+package com.ajbote.crypto;
 
 import java.nio.charset.StandardCharsets;
 
@@ -9,7 +9,7 @@ import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
-import com.jbote.crypto.impl.PBKDF2PasswordHash;
+import com.ajbote.crypto.impl.PBKDF2PasswordHash;
 
 /**
  * @author jobert

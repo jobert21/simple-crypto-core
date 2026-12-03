@@ -1,4 +1,4 @@
-package com.jbote.crypto.impl;
+package com.ajbote.crypto.impl;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -32,7 +32,7 @@ import org.bouncycastle.util.io.pem.PemObject;
 import org.bouncycastle.util.io.pem.PemReader;
 import org.bouncycastle.util.io.pem.PemWriter;
 
-import com.jbote.crypto.utils.EncryptionUtils;
+import com.ajbote.crypto.utils.EncryptionUtils;
 
 /**
  * RSA-4096 key pair stored as an X.509 public key and a PKCS#8 private key
