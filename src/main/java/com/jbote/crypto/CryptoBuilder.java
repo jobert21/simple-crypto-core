@@ -4,11 +4,9 @@
 package com.jbote.crypto;
 
 import java.nio.file.Path;
-import java.security.Security;
 import java.util.Objects;
 
-import org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider;
-
+import com.jbote.crypto.impl.FipsModule;
 import com.jbote.crypto.impl.PBKDF2PasswordHash;
 import com.jbote.crypto.impl.PGPEncryption;
 import com.jbote.crypto.impl.RSAEncryption;
@@ -75,14 +73,14 @@ public class CryptoBuilder {
 					throw new RuntimeException("Key passphrase is required to generate keys.");
 				}
 			}
-			Security.addProvider(new BouncyCastleFipsProvider());
+			FipsModule.install();
 			PGPEncryption pgp = new PGPEncryption(keysHomeDirectory, keyPrefix, generateKeys, keyPassphrase);
 			return pgp;
 		}
 	}
 
 	public static class PBKDF2PasswordHashBuilder {
-		private static int MIN_ITERATIONS = 10000;
+		private static int MIN_ITERATIONS = PBKDF2PasswordHash.PBKDF2_ITERATIONS;
 		private int iterations;
 
 		public PBKDF2PasswordHashBuilder() {
@@ -124,7 +122,7 @@ public class CryptoBuilder {
 		}
 
 		public IEncryption build() {
-			Security.addProvider(new BouncyCastleFipsProvider());
+			FipsModule.install();
 			Objects.requireNonNull(password, "RSA password is required.");
 			RSAEncryption rsaEnc = new RSAEncryption(keysHomeDirectory);
 			rsaEnc.generateKeys(EncryptionUtils.DEFAULT_ALGORITHM, password);

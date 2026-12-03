@@ -48,7 +48,7 @@ public class PGPEncryptionTest {
 //		Files.copy(in, testFile);
 		pgp = CryptoBuilder
 				.pgp()
-				.setKeyPassphrase(testPassphrase = "1234")
+				.setKeyPassphrase(testPassphrase = "12345678901234")
 				.setKeysHomeDirectory(keysHome)
 				.generateKeys()
 				.build();
@@ -88,6 +88,23 @@ public class PGPEncryptionTest {
 		String decryptedContents = new String(Files.readAllBytes(decrypted));
 		String contents = new String(Files.readAllBytes(testFile));
 		Assert.assertEquals(contents, decryptedContents);
+	}
+
+	@Test
+	public void test3BadPassphrase() throws Exception {
+		Path source = keysHome.resolve("bad-pass.txt");
+		Path encrypted = keysHome.resolve("bad-pass.enc");
+		Path decrypted = keysHome.resolve("bad-pass.dec");
+		Files.write(source, "secret".getBytes());
+		try (OutputStream out = Files.newOutputStream(encrypted)) {
+			pgp.encrypt(source, out);
+		}
+		try (OutputStream out = Files.newOutputStream(decrypted)) {
+			pgp.decrypt(encrypted, out, "wrong-passphrase");
+			Assert.fail("Wrong passphrase must fail.");
+		} catch (Exception expected) {
+			Assert.assertFalse(String.valueOf(expected.getMessage()).contains("wrong-passphrase"));
+		}
 	}
 
 	private static void clearDir(Path start) throws Exception {

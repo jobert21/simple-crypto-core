@@ -3,8 +3,9 @@
  */
 package com.jbote.crypto.impl;
 
+import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
+import java.security.NoSuchProviderException;
 import java.security.spec.InvalidKeySpecException;
 
 import javax.crypto.SecretKeyFactory;
@@ -14,6 +15,8 @@ import com.jbote.crypto.IPasswordHash;
 import com.jbote.crypto.utils.EncryptionUtils;
 
 /**
+ * PBKDF2-HMAC-SHA512 password hash using the FIPS module.
+ *
  * @author jobert
  * 
  */
@@ -26,7 +29,6 @@ public class PBKDF2PasswordHash implements IPasswordHash {
 	public static final int SALT_INDEX = 1;
 	public static final int PBKDF2_INDEX = 2;
 	private static final String ALGORITHM = "PBKDF2WithHmacSHA512";
-	private SecureRandom random;
 	private int iterations;
 
 	public PBKDF2PasswordHash() {
@@ -35,16 +37,20 @@ public class PBKDF2PasswordHash implements IPasswordHash {
 	
 	public PBKDF2PasswordHash(int iterations) {
 		this.iterations = iterations;
-		random = new SecureRandom();
 	}
 
 	@Override
 	public byte[] encrypt(byte[] contents) throws Exception {
+		char[] password = new String(contents, StandardCharsets.UTF_8).toCharArray();
+		if (password.length < FipsRsaKeys.MIN_PASSWORD_CHARS) {
+			throw new IllegalArgumentException("Password must be at least " + FipsRsaKeys.MIN_PASSWORD_CHARS
+					+ " characters (112 bits) for FIPS approved PBKDF2.");
+		}
 		byte[] salt = new byte[SALT_BYTES];
-		random.nextBytes(salt);
-		byte[] digest = pbkdf2(new String(contents).toCharArray(), salt, iterations, HASH_BYTES);
+		FipsModule.secureRandom().nextBytes(salt);
+		byte[] digest = pbkdf2(password, salt, iterations, HASH_BYTES);
 		return String.format("%s:%s:%s", iterations, EncryptionUtils.toHex(salt), EncryptionUtils.toHex(digest))
-				.getBytes();
+				.getBytes(StandardCharsets.UTF_8);
 	}
 
 	@Override
@@ -54,13 +60,16 @@ public class PBKDF2PasswordHash implements IPasswordHash {
 
 	@Override
 	public boolean matches(String password, String hashedPassword) {
+		if (password == null || password.length() < FipsRsaKeys.MIN_PASSWORD_CHARS) {
+			return false;
+		}
 		String[] params = hashedPassword.split(":");
-		int iterations = Integer.parseInt(params[ITERATION_INDEX]);
+		int storedIterations = Integer.parseInt(params[ITERATION_INDEX]);
 		byte[] hash = EncryptionUtils.fromHex(params[PBKDF2_INDEX]);
 		byte[] salt = EncryptionUtils.fromHex(params[SALT_INDEX]);
 		boolean match = false;
 		try {
-			byte[] digest = pbkdf2(password.toCharArray(), salt, iterations, hash.length);
+			byte[] digest = pbkdf2(password.toCharArray(), salt, storedIterations, hash.length);
 			match = EncryptionUtils.slowEquals(hash, digest);
 		} catch (Exception e) {
 		}
@@ -69,9 +78,10 @@ public class PBKDF2PasswordHash implements IPasswordHash {
 	}
 
 	private byte[] pbkdf2(char[] password, byte[] salt, int iterations, int bytes)
-			throws NoSuchAlgorithmException, InvalidKeySpecException {
+			throws NoSuchAlgorithmException, NoSuchProviderException, InvalidKeySpecException {
+		FipsModule.install();
 		PBEKeySpec spec = new PBEKeySpec(password, salt, iterations, bytes * 8);
-		SecretKeyFactory skf = SecretKeyFactory.getInstance(ALGORITHM);
+		SecretKeyFactory skf = SecretKeyFactory.getInstance(ALGORITHM, EncryptionUtils.DEFAULT_FIPS_PROVIDER);
 		return skf.generateSecret(spec).getEncoded();
 	}
 }
