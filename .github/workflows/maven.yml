@@ -35,7 +35,19 @@ jobs:
 
       - name: Deploy to GitHub Packages
         if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
-        run: mvn -B -ntp -DskipTests deploy --settings settings.xml
+        run: |
+          set +e
+          mvn -B -ntp -DskipTests deploy --settings settings.xml >deploy.log 2>&1
+          status=$?
+          cat deploy.log
+          if [ "$status" -eq 0 ]; then
+            exit 0
+          fi
+          if grep -q "status code: 409" deploy.log; then
+            echo "This version is already on GitHub Packages. Continuing."
+            exit 0
+          fi
+          exit "$status"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ github.actor }}
